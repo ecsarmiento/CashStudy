@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CashStudy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<header class="top">
+ <div class="bar">
+  <a class="brand" href="#home" data-tab="home"><svg width="30" height="30" viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" fill="#f2b632" stroke="#c98f0b" stroke-width="2"/><text x="16" y="22" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="17" fill="#7a5400">$</text></svg><span>CashStudy</span></a>
+  <nav id="nav" aria-label="Main">
+   <button data-tab="home">Home</button><button data-tab="explore">Country Explorer</button><button data-tab="games">Mini-Games &amp; Puzzles</button><button data-tab="chat">Genius Chat</button><button data-tab="board">Top 10 Leaderboard</button>
+  </nav>
+  <div class="me" id="me" hidden><button id="meBtn" title="Switch player"><span id="meAv" class="av"></span><span class="mn"><b id="meName"></b><small id="meRank"></small></span></button><div class="score" aria-live="polite"><small>Score</small><b id="score">0</b></div></div>
+ </div>
+</header>
+
+<main>
+ <section id="home" class="tab">
+  <div class="hero">
+   <div><p class="eyebrow">Currencies &amp; flags of the world</p><h1 id="welcomeH">Welcome to CashStudy!</h1>
+   <p class="lead">Explore money and flags from five continents, play friendly games, and climb the leaderboard. Every point you earn is saved automatically.</p>
+   <div class="row"><button class="btn gold" data-go="explore">Start exploring</button><button class="btn" data-go="games">Play a game</button></div></div>
+   <div class="stack" id="heroFlags"></div>
+  </div>
+  <div class="grid3">
+   <div class="card"><h3>1. Learn</h3><p>Open a country card to see its flag, currency, symbol and fun facts.</p></div>
+   <div class="card"><h3>2. Play</h3><p>Quiz, memory flip, unscramble and clue riddles reward quick and clever answers.</p></div>
+   <div class="card"><h3>3. Climb</h3><p>Your points rank you on the Top 10 board. The champion wears the gold crown.</p></div>
+  </div>
+  <div class="split">
+   <div class="card"><h3>Your progress</h3><div class="prog"><div id="progBar"></div></div><p id="progTxt"></p></div>
+   <div class="card"><h3>Top 3 right now</h3><ol class="mini" id="miniBoard"></ol></div>
+  </div>
+ </section>
+
+ <section id="explore" class="tab" hidden>
+  <h2>Country Explorer</h2><p class="lead">Tap a card to open it. Studying a new country earns 2 points. You're doing wonderfully!</p>
+  <div class="tools"><div class="chips" id="chips"></div><input id="search" type="search" placeholder="Search a country or currency" aria-label="Search"></div>
+  <div id="cards"></div>
+ </section>
+
+ <section id="games" class="tab" hidden>
+  <div id="gameMenu">
+   <h2>Mini-Games &amp; Puzzles</h2><p class="lead">Pick a challenge. Every correct answer adds to your score.</p>
+   <div class="grid3">
+    <div class="card game"><h3>Flag &amp; Currency Match</h3><p>A speed quiz: match each flag to its currency. Fast answers and streaks earn bonus points.</p><button class="btn gold" data-game="quiz">Play quiz</button></div>
+    <div class="card game"><h3>Currency Mind-Puzzle</h3><p>Flip cards to pair flags with currencies, or unscramble a currency name.</p><div class="row"><button class="btn gold" data-game="memory">Memory flip</button><button class="btn" data-game="scramble">Unscramble</button></div></div>
+    <div class="card game"><h3>Guess the Country</h3><p>Three polite hints about a flag and its money. The fewer hints you need, the more you earn.</p><button class="btn gold" data-game="riddle">Play riddle</button></div>
+   </div>
+   <h3 style="margin:22px 0 10px">More mind games</h3>
+   <div class="grid3">
+    <div class="card game"><h3>Symbol Sprint</h3><p>Spot which currency owns a symbol like ₹, ₺ or zł.</p><button class="btn gold" data-game="symbol">Play</button></div>
+    <div class="card game"><h3>Odd One Out</h3><p>Three flags share a continent. Find the one that doesn't belong.</p><button class="btn gold" data-game="odd">Play</button></div>
+    <div class="card game"><h3>True or False</h3><p>Quick-fire statements about flags and money. Trust your instincts!</p><button class="btn gold" data-game="tf">Play</button></div>
+    <div class="card game"><h3>Flag Sequence</h3><p>Watch the flags light up, then repeat the order. How long can you go?</p><button class="btn gold" data-game="seq">Play</button></div>
+    <div class="card game"><h3>Country Trivia</h3><p>Read a fun fact and guess which country it belongs to.</p><button class="btn gold" data-game="trivia">Play</button></div>
+   </div>
+  </div>
+  <div id="gameArea" hidden></div>
+ </section>
+
+ <section id="chat" class="tab" hidden>
+  <h2>Genius Chat</h2><p class="lead">Ask me anything: countries, cities, travel, history, money, flags and more. Ask a first question to earn +1 point (up to 10 a day)!</p>
+  <div class="card chatbox"><div id="msgs" aria-live="polite"></div><div class="sugs" id="sugs"></div>
+  <form id="chatForm" class="ans"><input id="chatIn" autocomplete="off" aria-label="Your question" placeholder="Ask anything, e.g. best places to visit in the Philippines"><button class="btn gold" type="submit">Ask</button></form></div>
+ </section>
+
+ <section id="board" class="tab" hidden>
+  <h2>Top 10 Leaderboard</h2><p class="lead">Rankings update live as points are earned. Friendly competition makes learning fun!</p>
+  <div class="card"><ol class="rank" id="rankList"></ol></div>
+  <p class="note">Rankings are saved in this browser on this device.</p>
+ </section>
+</main>
+
+<div class="modal" id="login" hidden><form class="card" id="loginForm">
+ <h2>Welcome to CashStudy!</h2><p>Pick a nickname and an avatar. Your points will be saved under it.</p>
+ <label>Your nickname<input id="inNick" required maxlength="16" autocomplete="off" placeholder="e.g. Coin Collector"></label>
+ <fieldset><legend>Pick an avatar</legend><div id="avPick"></div></fieldset>
+ <div id="returning"></div>
+ <button class="btn gold wide" type="submit">Let's begin</button>
+</form></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="data.js"></script><script src="app.js"></script>
+</body></html>
