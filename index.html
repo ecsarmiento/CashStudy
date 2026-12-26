@@ -296,7 +296,6 @@
     <section id="viewRank" class="panel hidden">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
         <h2 style="margin:0">Top Currency Scholars</h2>
-        <button class="btn" id="clearRank" style="font-size:0.85rem;padding:6px 14px">Reset Board</button>
       </div>
       <p style="color:var(--muted);font-size:0.9rem;margin:6px 0 0">
         Scores are saved in this browser. Want a shared online ranking across all devices? Let's connect Firebase or Google Sheets next!
@@ -516,10 +515,6 @@
         ol.appendChild(li);
       });
     }
-    $('#clearRank').onclick = () => {
-      localStorage.removeItem(KEY_RANK);
-      renderRank();
-    };
   </script>
 </body>
 </html>
